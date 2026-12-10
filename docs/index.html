@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbf7ee">
-  <meta name="description" content="A first hello from Flour &amp; Fire, a coffee trailer coming to Springfield, Illinois.">
-  <title>Flour &amp; Fire · Hello, world.</title>
+  <meta name="theme-color" content="#173d32">
+  <meta name="description" content="Flour &amp; Fire is Jesus Gomez’s mobile café coming to Springfield, Illinois, with Millionaire’s Roast coffee and a bakery menu shaped by Homemade Passions by Bryce.">
+  <title>Flour &amp; Fire Mobile Café | Springfield, Illinois</title>
   <link rel="icon" type="image/svg+xml" href="./assets/flour-and-fire-mark.svg">
-  <link rel="stylesheet" href="./styles.css?v=pages">
+  <link rel="stylesheet" href="./styles.css?v=atelier">
+  <link rel="stylesheet" href="./home.css">
+  <script src="./home.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#welcome">Skip to content</a>
@@ -24,21 +26,61 @@
     </nav>
   </header>
 
-  <main class="welcome" id="welcome" tabindex="-1">
-    <div class="greeting">
-      <p class="opening">Coming soon</p>
-      <h1>Hello, <em>world.</em></h1>
-      <p class="intro">Jesus Gomez is getting ready to open his café trailer in Springfield, with coffee from Millionaire’s Roast and a bakery menu shaped by Homemade Passions by Bryce.</p>
-      <a class="menu-cta" href="./menu/">View the menu</a>
-    </div>
+  <main id="welcome" tabindex="-1">
+    <section class="cover" aria-labelledby="cover-title">
+      <div class="cover-layout">
+        <div class="cover-copy">
+          <p class="cover-kicker">Mobile café <span aria-hidden="true">/</span> Coming soon</p>
+          <h1 id="cover-title">Coffee <span>&amp;</span><br><em>pastries.</em></h1>
+          <p class="cover-intro">Jesus Gomez is bringing a café trailer to Springfield, with coffee from Millionaire’s Roast and a pastry menu shaped by Homemade Passions by Bryce.</p>
+          <div class="cover-actions">
+            <a class="filled-link" href="./menu/">Menu &amp; prices</a>
+            <a class="plain-link" href="./our-story/">Our story</a>
+          </div>
+        </div>
 
-    <div class="picture">
-      <img class="portrait" src="./assets/floured-hands.jpg" width="1122" height="1402"
-           alt="Flour hangs in the light above a pair of hands shaping dough on a wooden table." fetchpriority="high">
-      <img class="seal" src="./assets/flour-and-fire-logo.svg" width="180" height="180" alt="Flour and Fire Mobile Café seal">
-    </div>
+        <div class="album" aria-label="Photographs from our bakery and roastery collaborators" role="region">
+          <div class="album-inner">
+            <div class="album-track" id="maker-photos" tabindex="0" aria-label="Browse three photographs" role="group">
+              <figure>
+                <img src="./assets/bryce-sprinkle-cookies.webp" width="450" height="600" alt="A stack of sprinkle cookies beside a cookie topped with a swirl of frosting on a white plate." fetchpriority="high">
+                <figcaption>Sprinkle cookies at Homemade Passions by Bryce</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/roast-market.webp" width="1280" height="960" alt="A vendor behind the Millionaire’s Roast market table with bags of coffee, cups, and a chalkboard menu.">
+                <figcaption>Market day with Millionaire’s Roast</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/bryce-bakery-counter.webp" width="450" height="600" alt="Trays of iced rolls, chocolate-glazed pastries, and other bakes along the counter at Bryce’s Riverton bakery.">
+                <figcaption>At the bakery counter in Riverton</figcaption>
+              </figure>
+            </div>
+            <div class="album-controls" hidden>
+              <span class="album-position" aria-live="polite" aria-atomic="true">Photo 1 of 3</span>
+              <div class="album-buttons">
+                <button type="button" data-step="-1" aria-label="Previous photograph" aria-controls="maker-photos">Prev</button>
+                <button type="button" data-step="1" aria-label="Next photograph" aria-controls="maker-photos">Next</button>
+              </div>
+            </div>
+          </div>
+          <img class="album-seal" src="./assets/flour-and-fire-logo.svg" width="120" height="120" alt="" aria-hidden="true">
+        </div>
+      </div>
+    </section>
+
+    <section class="window-menu" aria-labelledby="window-title">
+      <div class="window-layout">
+        <div class="window-intro">
+          <h2 id="window-title">At the <em>window.</em></h2>
+          <a class="plain-link" href="./appearances/">Find the trailer</a>
+        </div>
+        <ul class="window-list">
+          <li><a href="./menu/#coffee"><strong>Coffee &amp; espresso</strong><span>From a morning drip coffee to a signature latte.</span></a></li>
+          <li><a href="./menu/#cacao"><strong>Drinking chocolate</strong><span>Stone-ground cacao whisked into warm milk.</span></a></li>
+          <li><a href="./menu/#bakery"><strong>From the bakery</strong><span>Cookies, fruit Danishes, and cinnamon rolls.</span></a></li>
+        </ul>
+      </div>
+    </section>
   </main>
-
-  <div class="end-rule" aria-hidden="true"><span>✦</span></div>
 </body>
 </html>

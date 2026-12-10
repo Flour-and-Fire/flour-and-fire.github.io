@@ -1,80 +1,134 @@
-.story-page {
-  width: min(88%, 66rem);
-  margin-inline: auto;
-  padding-bottom: clamp(2.5rem, 6vw, 5rem);
-}
-.story-intro {
+.story-page { color: var(--evergreen); }
+.story-wrap { width: min(88%, 72rem); margin-inline: auto; }
+.story-intro { background: radial-gradient(ellipse at 5% 90%, #f3d7a4, transparent 68%), #f8ecd8; }
+.story-lead {
   display: grid;
   grid-template-columns: .8fr 1.2fr;
-  gap: clamp(2rem, 6vw, 5rem);
+  gap: clamp(2rem, 6vw, 6rem);
   align-items: center;
-  padding-block: clamp(2.5rem, 5vw, 4.7rem);
+  padding-block: clamp(2.65rem, 5.7vw, 6rem);
 }
-.story-intro h1 {
-  font-size: clamp(3.8rem, 7vw, 6.4rem);
-  line-height: 1;
-}
-.story-intro em { display: inline; }
-.story-intro p {
+.story-lead h1 {
   margin: 0;
-  color: var(--charcoal);
-  font: 400 clamp(1.05rem, 1.5vw, 1.2rem)/1.55 var(--sans);
+  font: 430 clamp(4rem, 7.8vw, 7.8rem)/.98 var(--serif);
+  letter-spacing: -.065em;
 }
-.story-intro p + p { margin-top: .85rem; }
-.story-intro .story-signature {
-  margin-top: 1.1rem;
-  color: var(--evergreen);
-  font: italic 1.3rem/1.35 var(--serif);
+.story-lead h1 em { display: inline; color: #97422f; font-weight: 400; }
+.owners-note p, .maker-copy p { margin: 0; font: 400 1.05rem/1.65 var(--sans); }
+.owners-note p { max-width: 55ch; color: #3c3025; }
+.owners-note p + p { margin-top: .8rem; }
+.owners-note .story-signature {
+  margin-top: 1.3rem;
+  color: #8c4132;
+  font: italic 450 clamp(1.25rem, 2vw, 1.55rem)/1.3 var(--serif);
+  letter-spacing: -.025em;
 }
-.makers {
+
+.maker { padding-block: clamp(3rem, 6.5vw, 6rem); }
+.roastery { --maker-ink: #fff4df; --maker-accent: #f0cb89; background: #183e36; }
+.bakery { --maker-ink: #44252b; --maker-accent: #843d44; background: #f1d4bf; }
+.maker-spread {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.75rem, 4vw, 3.5rem);
+  grid-template-columns: .95fr 1.05fr;
+  grid-template-areas: "photos heading" "photos text";
+  gap: 1.1rem clamp(2rem, 6vw, 6rem);
+  color: var(--maker-ink);
 }
-.maker-photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1.9;
-  object-fit: cover;
-  object-position: 65% 52%;
+.bakery .maker-spread {
+  grid-template-columns: 1.05fr .95fr;
+  grid-template-areas: "heading photos" "text photos";
 }
-.bakery .maker-photo { object-position: 50% 61%; }
+.maker-heading { grid-area: heading; align-self: end; }
 .maker-place {
-  margin: 1.35rem 0 .45rem;
-  color: var(--rose);
-  font: 650 .875rem/1.4 var(--sans);
-  letter-spacing: .075em;
+  margin: 0 0 .65rem;
+  color: var(--maker-accent);
+  font: 700 .875rem/1.4 var(--sans);
+  letter-spacing: .12em;
   text-transform: uppercase;
 }
-.maker h2 {
+.maker-heading h2 {
   margin: 0;
-  font-size: clamp(2rem, 2.85vw, 2.9rem);
-  font-weight: 400;
-  line-height: 1.06;
-  letter-spacing: -.045em;
+  color: inherit;
+  font: 430 clamp(2.65rem, 4.9vw, 4.6rem)/1.02 var(--serif);
+  letter-spacing: -.055em;
+  text-wrap: balance;
 }
-.maker-story {
-  margin: .875rem 0 .6rem;
-  color: var(--charcoal);
-  font: 400 1.04rem/1.62 var(--sans);
+.maker-heading h2 em { color: var(--maker-accent); font-weight: 400; }
+.maker-copy { grid-area: text; }
+.maker-copy h3 {
+  margin: 1.4rem 0 .4rem;
+  font: 480 clamp(1.35rem, 1.8vw, 1.65rem)/1.14 var(--serif);
+  letter-spacing: -.025em;
 }
-.maker-link {
+.maker-scene { grid-area: photos; margin: 0; align-self: center; min-width: 0; }
+.maker-photos { position: relative; padding: 0 5% 11% 0; }
+.maker-photos img { display: block; object-fit: cover; }
+.main-photo { width: 100%; height: auto; aspect-ratio: 4 / 3.8; }
+.roastery .main-photo { object-position: 48% center; }
+.bakery .main-photo { aspect-ratio: 4 / 4.5; object-position: 50% 47%; }
+.detail-photo {
+  position: absolute;
+  width: 39%;
+  height: auto;
+  aspect-ratio: 1.16;
+  right: 0;
+  bottom: 1%;
+  border: .36rem solid #fdf1d9;
+  box-shadow: 0 .5rem 1rem rgb(39 29 23 / .18);
+  transform: rotate(3deg);
+}
+.roastery .detail-photo { object-position: 88% center; }
+.bakery .detail-photo { object-position: 50% 60%; transform: rotate(-3deg); }
+.maker-scene figcaption {
+  max-width: 53%;
+  margin-top: .6rem;
+  color: var(--maker-accent);
+  font: 500 .875rem/1.45 var(--sans);
+}
+.maker-links { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; margin-top: 1.15rem; }
+.maker-links a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--evergreen);
+  color: var(--maker-ink);
   font: 650 1rem/1.4 var(--sans);
-  text-decoration-color: var(--rose);
-  text-underline-offset: .25rem;
+  text-decoration-color: var(--maker-accent);
+  text-underline-offset: .28em;
 }
-.maker-link:hover { color: var(--rose); }
-.maker-link:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+.maker-links a:hover { color: var(--maker-accent); }
+.maker-links a:focus-visible { outline: 3px solid var(--maker-accent); outline-offset: 4px; }
 
-@media (max-width: 45rem) {
-  .story-page { width: min(88%, 32rem); }
-  .story-intro, .makers { grid-template-columns: 1fr; }
-  .story-intro { gap: .9rem; padding-block: 2rem 1.6rem; }
-  .makers { gap: 2rem; }
-  .maker-place { margin-top: 1rem; }
+@media (max-width: 52rem) {
+  .story-wrap { width: min(88%, 38rem); }
+  .story-lead { grid-template-columns: 1fr; gap: 1.2rem; }
+  .maker-spread, .bakery .maker-spread {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "photos" "text";
+    row-gap: 1.4rem;
+  }
+  .main-photo, .bakery .main-photo { aspect-ratio: 1.55; }
+  .roastery .main-photo { object-position: 50% 35%; }
+  .bakery .main-photo { object-position: 50% 46%; }
+  .maker-photos { padding: 0 4% 8% 0; }
+  .detail-photo { width: 30%; }
+  .maker-scene figcaption { max-width: 64%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story-lead { animation: story-arrive .5s ease-out both; }
+  @keyframes story-arrive {
+    from { transform: translateY(.5rem); }
+    to { transform: translateY(0); }
+  }
+  .maker-links a { transition: color .2s ease; }
+  @supports (animation-timeline: view()) {
+    .maker-scene {
+      animation: maker-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes maker-arrive {
+      from { transform: translateY(1.25rem); opacity: .82; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  }
 }

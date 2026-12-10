@@ -1,43 +1,51 @@
 .menu-page {
-  --rule: #d9cbaf;
-  width: min(88%, 66rem);
-  margin: 0 auto;
+  --rule: #d6c4a6;
+  background: #faf1e3;
   padding-bottom: clamp(3rem, 6vw, 5rem);
 }
 .menu-cover {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: .9fr 1.1fr;
   align-items: center;
   gap: clamp(1.25rem, 4vw, 4rem);
-  padding-block: clamp(1.5rem, 3vw, 2.8rem);
-  border-bottom: 1px solid var(--gold);
+  padding: clamp(1.9rem, 4vw, 3.75rem) max(6%, calc((100% - 66rem) / 2));
+  color: #fff5e4;
+  background: #21453c;
+  box-shadow: inset 0 -3px #c7a56d;
 }
-.menu-title .opening { margin-bottom: .7rem; }
+.menu-title .opening { color: #e7c795; margin-bottom: .7rem; }
 .menu-title h1 {
+  color: inherit;
   font-size: clamp(3.8rem, 7vw, 6.4rem);
   line-height: .98;
 }
-.menu-title h1 em { display: inline; }
+.menu-title h1 em { display: inline; color: #f1c8aa; }
 .menu-note, .small-note, .cacao p {
   color: #504c41;
   font: 400 1rem/1.5 var(--sans);
 }
-.menu-note { max-width: 28ch; margin: .9rem 0 0; }
+.menu-note { max-width: 31ch; margin: .9rem 0 0; color: #faefdd; }
+.cover-photo {
+  display: block;
+  overflow: hidden;
+  border-radius: .15rem clamp(2rem, 5vw, 5rem) .15rem .15rem;
+  box-shadow: .4rem .4rem 0 #c7a56d;
+}
 .cover-photo img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2.45;
+  aspect-ratio: 2.1;
   object-fit: cover;
-  object-position: 78% 58%;
-  border-radius: .2rem;
+  object-position: 50% 62%;
 }
 .price-board {
   display: grid;
   grid-template-columns: 1.1fr .95fr;
   align-items: start;
   gap: clamp(2rem, 6vw, 6rem);
-  margin-top: clamp(1.6rem, 3.6vw, 3.25rem);
+  width: min(88%, 66rem);
+  margin: clamp(1.7rem, 4.2vw, 3.75rem) auto 0;
 }
 .price-board > div { min-width: 0; }
 .price-board h2 {
@@ -80,23 +88,36 @@
 }
 .menu-list dd { margin: 0; white-space: nowrap; }
 .espresso > div { justify-content: flex-start; gap: .65rem; padding-top: 1rem; border: 0; }
-.extras, .bakery { margin-top: 2rem; }
+.extras { margin-top: 2rem; }
 .extras h3 { margin: 0; font-size: 1.5rem; font-weight: 400; }
 .small-note { margin: .65rem 0 0; }
-.cacao { padding: clamp(1.2rem, 2.3vw, 2rem); background: #24473f; color: var(--paper); }
+.cacao { padding: clamp(1.2rem, 2.3vw, 2rem); border-top: 3px solid #c7a56d; background: #4a3029; color: #fff5e4; }
 .price-board .cacao h2 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); }
 .cacao h2 i { color: #ebcb94; }
-.cacao .menu-list, .cacao .menu-list dd, .cacao p { color: var(--paper); }
+.cacao .menu-list, .cacao .menu-list dd, .cacao p { color: #fff5e4; }
 .cacao .menu-list > div { padding: 0; border: 0; }
 .serving { display: inline-block; white-space: nowrap; margin-left: .3rem; color: #efdaa9; font-size: .92rem; }
 .cacao p { margin: .55rem 0 0; }
+.bakery {
+  --rule: #cfafa1;
+  padding: clamp(1.2rem, 2.3vw, 2rem);
+  background: #f2dcd1;
+  color: #3d342b;
+  border-bottom: 2px solid #a95945;
+}
+.bakery .menu-list > div:last-child { border-bottom: 0; }
 .bakery .small-note { margin: -.25rem 0 .35rem; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .menu-title { animation: menu-title-in .55s ease-out both; }
+  @keyframes menu-title-in { from { opacity: .65; transform: translateY(.55rem); } }
+  .cover-photo img { animation: menu-photo-in 1.1s ease-out both; }
+  @keyframes menu-photo-in { from { transform: scale(1.045); } }
+}
+
 @media (max-width: 45rem) {
-  .menu-page { width: min(88%, 32rem); }
-  .menu-cover { grid-template-columns: 1fr; gap: 1.2rem; }
+  .menu-cover { grid-template-columns: 1fr; gap: 1.3rem; padding-inline: max(6%, calc((100% - 32rem) / 2)); }
   .menu-title .opening { margin-bottom: .55rem; }
   .menu-note { max-width: none; }
-  .cover-photo img { aspect-ratio: 2.25; object-position: 50% 40%; }
-  .price-board { grid-template-columns: 1fr; gap: 1.8rem; }
+  .price-board { width: min(88%, 32rem); grid-template-columns: 1fr; gap: 1.8rem; }
 }
