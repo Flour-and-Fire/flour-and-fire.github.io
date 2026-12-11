@@ -7,9 +7,10 @@
   <meta name="description" content="Jesus Gomez and Bryce Cline co-own Flour &amp; Fire, a Springfield mobile café with coffee from Millionaire’s Roast and pastries from Homemade Passions by Bryce.">
   <title>Flour &amp; Fire Mobile Café | Springfield, Illinois</title>
   <link rel="icon" type="image/svg+xml" href="./assets/flour-and-fire-mark.svg">
-  <link rel="stylesheet" href="./styles.css?v=reading-progress">
+  <link rel="stylesheet" href="./styles.css?v=event-nav">
   <script src="./reading-progress.js" defer></script>
-  <link rel="stylesheet" href="./home.css">
+  <script src="./navigation.js" defer></script>
+  <link rel="stylesheet" href="./home.css?v=market-window">
   <script src="./home.js" defer></script>
 </head>
 <body>
@@ -24,56 +25,65 @@
       <a href="./menu/">Menu</a>
       <a href="./appearances/">Appearances</a>
       <a href="./our-story/">Our Story</a>
+      <a href="./events/">Event inquiries</a>
     </nav>
   </header>
 
   <main id="welcome" tabindex="-1">
     <section class="cover" aria-labelledby="cover-title">
       <div class="cover-layout">
-        <div class="cover-copy">
-          <p class="cover-kicker">Mobile café <span aria-hidden="true">/</span> Coming soon</p>
-          <h1 id="cover-title">Coffee <span>&amp;</span><br><em>pastries.</em></h1>
-          <p class="cover-intro">We’re Jesus Gomez and Bryce Cline, co-owners of Flour &amp; Fire. We’ll serve Millionaire’s Roast coffee and pastries from Homemade Passions by Bryce at our Springfield trailer.</p>
-          <div class="cover-actions">
-            <a class="filled-link" href="./menu/">Menu &amp; prices</a>
-            <a class="plain-link" href="./our-story/">Our story</a>
+        <div class="album" aria-label="Photos from the bakery and roastery" role="region">
+          <div class="album-track" id="maker-photos" tabindex="0" aria-label="Browse three photographs" role="group">
+            <figure>
+              <img src="./assets/bryce-sprinkle-cookies.webp" width="450" height="600" alt="A stack of sprinkle cookies beside a cookie topped with a swirl of frosting on a white plate." fetchpriority="high">
+              <figcaption>Bryce’s sprinkle cookies</figcaption>
+            </figure>
+            <figure>
+              <img src="./assets/roast-market.webp" width="1280" height="960" alt="A vendor behind the Millionaire’s Roast market table with bags of coffee, cups, and a chalkboard menu.">
+              <figcaption>Millionaire’s Roast at the market</figcaption>
+            </figure>
+            <figure>
+              <img src="./assets/bryce-bakery-counter.webp" width="450" height="600" alt="Trays of iced rolls, chocolate-glazed pastries, and other bakes along the counter at Bryce’s Riverton bakery.">
+              <figcaption>Bryce’s bakery in Riverton</figcaption>
+            </figure>
+          </div>
+          <div class="album-controls" hidden>
+            <span class="album-position" aria-live="polite" aria-atomic="true">Photo 1 of 3</span>
+            <div class="album-buttons">
+              <button type="button" data-step="-1" aria-label="Previous photograph" aria-controls="maker-photos"><span aria-hidden="true">←</span></button>
+              <button type="button" data-step="1" aria-label="Next photograph" aria-controls="maker-photos"><span aria-hidden="true">→</span></button>
+            </div>
           </div>
         </div>
-
-        <div class="album" aria-label="Photographs from our bakery and roastery collaborators" role="region">
-          <div class="album-inner">
-            <div class="album-track" id="maker-photos" tabindex="0" aria-label="Browse three photographs" role="group">
-              <figure>
-                <img src="./assets/bryce-sprinkle-cookies.webp" width="450" height="600" alt="A stack of sprinkle cookies beside a cookie topped with a swirl of frosting on a white plate." fetchpriority="high">
-                <figcaption>Sprinkle cookies at Homemade Passions by Bryce</figcaption>
-              </figure>
-              <figure>
-                <img src="./assets/roast-market.webp" width="1280" height="960" alt="A vendor behind the Millionaire’s Roast market table with bags of coffee, cups, and a chalkboard menu.">
-                <figcaption>Market day with Millionaire’s Roast</figcaption>
-              </figure>
-              <figure>
-                <img src="./assets/bryce-bakery-counter.webp" width="450" height="600" alt="Trays of iced rolls, chocolate-glazed pastries, and other bakes along the counter at Bryce’s Riverton bakery.">
-                <figcaption>At the bakery counter in Riverton</figcaption>
-              </figure>
-            </div>
-            <div class="album-controls" hidden>
-              <span class="album-position" aria-live="polite" aria-atomic="true">Photo 1 of 3</span>
-              <div class="album-buttons">
-                <button type="button" data-step="-1" aria-label="Previous photograph" aria-controls="maker-photos">Prev</button>
-                <button type="button" data-step="1" aria-label="Next photograph" aria-controls="maker-photos">Next</button>
-              </div>
-            </div>
+        <div class="cover-copy">
+          <p class="cover-kicker">Coming soon to Springfield, Illinois</p>
+          <h1 id="cover-title">Coffee <span>&amp;</span> <em>pastries.</em></h1>
+          <p class="cover-intro">Our trailer pairs Millionaire’s Roast coffee with pastries from Homemade Passions by Bryce.</p>
+          <div class="cover-actions">
+            <a class="filled-link" href="./menu/">Menu &amp; prices</a>
+            <a class="plain-link" href="./appearances/">Find the trailer <span aria-hidden="true">→</span></a>
           </div>
-          <img class="album-seal" src="./assets/flour-and-fire-logo.svg" width="120" height="120" alt="" aria-hidden="true">
         </div>
       </div>
     </section>
 
+    <section class="home-events" aria-labelledby="home-events-title">
+      <div class="home-events-inner">
+        <div>
+          <h2 id="home-events-title">Bring us to your <em>event.</em></h2>
+          <p>Pick up the tab for your guests, or invite the trailer to your next market.</p>
+        </div>
+        <div class="event-actions">
+          <a class="filled-link" href="./events/">Ask about an event <span aria-hidden="true">→</span></a>
+          <a class="home-email" href="mailto:flowerandfirecafe@outlook.com">flowerandfirecafe@outlook.com</a>
+        </div>
+      </div>
+    </section>
     <section class="window-menu" aria-labelledby="window-title">
       <div class="window-layout">
         <div class="window-intro">
           <h2 id="window-title">At the <em>window.</em></h2>
-          <a class="plain-link" href="./appearances/">Find the trailer</a>
+          <a class="plain-link" href="./our-story/">Meet Jesus &amp; Bryce <span aria-hidden="true">→</span></a>
         </div>
         <ul class="window-list">
           <li><a href="./menu/#coffee"><strong>Coffee &amp; espresso</strong><span>From a morning drip coffee to a signature latte.</span></a></li>

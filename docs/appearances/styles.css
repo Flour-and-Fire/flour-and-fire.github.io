@@ -47,6 +47,7 @@
   margin: .85rem 0 .35rem;
   font: 400 clamp(1rem, 1.6vw, 1.14rem)/1.55 var(--sans);
 }
+.trailer-links { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
 .intro-menu {
   display: inline-flex;
   align-items: center;

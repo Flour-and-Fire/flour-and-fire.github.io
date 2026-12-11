@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf4e8">
+  <meta name="description" content="Invite Flour &amp; Fire to serve coffee and pastries at your event or market in the Springfield, Illinois area.">
+  <title>Event inquiries | Flour &amp; Fire Mobile Café</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/flour-and-fire-mark.svg">
+  <link rel="stylesheet" href="../styles.css?v=event-nav">
+  <link rel="stylesheet" href="./styles.css?v=events-1">
+  <script src="../reading-progress.js" defer></script>
+  <script src="../navigation.js" defer></script>
+  <script src="./inquiry.js?v=events-1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to event inquiries</a>
+  <header class="masthead">
+    <a class="brand-home" href="../" aria-label="Flour and Fire home">
+      <img class="brand-signature" src="../assets/flour-and-fire-wordmark.svg" width="220" height="51" alt="Flour and Fire">
+    </a>
+    <p class="location">Springfield, Illinois</p>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../">Home</a>
+      <a href="../menu/">Menu</a>
+      <a href="../appearances/">Appearances</a>
+      <a href="../our-story/">Our Story</a>
+      <a href="./" aria-current="page">Event inquiries</a>
+    </nav>
+  </header>
+  <main class="event-page" id="main" tabindex="-1">
+    <header class="event-intro">
+      <h1>Invite the <em>trailer.</em></h1>
+      <p>Treat your guests to coffee, or invite Flour &amp; Fire to set up at your next market in the Springfield area.</p>
+      <a class="contact-address" href="mailto:flowerandfirecafe@outlook.com">flowerandfirecafe@outlook.com</a>
+    </header>
+
+    <form id="event-inquiry" action="mailto:flowerandfirecafe@outlook.com" method="post" enctype="text/plain" data-formspree="" aria-label="Event inquiry">
+      <fieldset class="inquiry-types">
+        <legend>What are you planning?</legend>
+        <div class="type-options">
+          <label class="type-option">
+            <input type="radio" name="event_type" value="Prepaid catering" required>
+            <span><strong>Prepaid catering</strong><small>You cover the tab so your guests can walk up and order.</small></span>
+          </label>
+          <label class="type-option">
+            <input type="radio" name="event_type" value="Market invitation" required>
+            <span><strong>Market or festival</strong><small>Invite the trailer to sell coffee and pastries at your event.</small></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Event details</legend>
+        <div class="field-grid">
+          <label class="field-wide">City or venue
+            <input name="location" type="text" required>
+          </label>
+          <label>Event date <span class="optional">(if known)</span>
+            <input name="date" type="date" aria-describedby="date-hint">
+            <small id="date-hint">Leave blank if you’re still choosing a date.</small>
+          </label>
+          <label>Estimated guests <span class="optional">(if known)</span>
+            <input name="guests" type="number" inputmode="numeric" min="1" step="1">
+          </label>
+          <label class="field-wide">Anything else? <span class="optional">(optional)</span>
+            <textarea name="message" rows="3" aria-describedby="message-hint"></textarea>
+            <small id="message-hint">For example, serving hours, drinks you have in mind, or how your market works.</small>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your contact details</legend>
+        <div class="field-grid">
+          <label>Your name
+            <input name="name" type="text" autocomplete="name" required>
+          </label>
+          <label>Email address
+            <input name="email" type="email" autocomplete="email" required>
+          </label>
+          <label class="field-wide">Organization <span class="optional">(optional)</span>
+            <input name="organization" type="text" autocomplete="organization">
+          </label>
+        </div>
+      </fieldset>
+      <div class="inquiry-delivery">
+        <button type="submit" id="inquiry-submit" aria-describedby="inquiry-delivery">Open email draft</button>
+        <p id="inquiry-delivery">Your email app will open with your details filled in. Send the draft to ask about availability.</p>
+      </div>
+      <p id="inquiry-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+      <details id="inquiry-copy" hidden>
+        <summary>Copy the details for webmail</summary>
+        <textarea rows="7" readonly aria-label="Inquiry text to copy"></textarea>
+      </details>
+    </form>
+  </main>
+</body>
+</html>

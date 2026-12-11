@@ -7,9 +7,10 @@
   <meta name="description" content="Find monthly appearances, locations, and service hours for the Flour &amp; Fire café trailer around Springfield, Illinois.">
   <title>Monthly appearances | Flour &amp; Fire Mobile Café</title>
   <link rel="icon" type="image/svg+xml" href="../assets/flour-and-fire-mark.svg">
-  <link rel="stylesheet" href="../styles.css?v=reading-progress">
+  <link rel="stylesheet" href="../styles.css?v=event-nav">
   <script src="../reading-progress.js" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=day-picker">
+  <script src="../navigation.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=event-link">
   <script src="./calendar.js?v=day-picker" defer></script>
 </head>
 <body>
@@ -24,6 +25,7 @@
       <a href="../menu/">Menu</a>
       <a href="./" aria-current="page">Appearances</a>
       <a href="../our-story/">Our Story</a>
+      <a href="../events/">Event inquiries</a>
     </nav>
   </header>
   <main class="appearances-page" id="main" tabindex="-1">
@@ -33,7 +35,10 @@
           <p class="trailer-status" id="trailer-status">Serving the Springfield area</p>
           <h1>Find the <em>trailer.</em></h1>
           <p class="intro-description">See when we’re bringing coffee and pastries to a stop near you in Central Illinois.</p>
-          <a class="intro-menu" href="../menu/">Browse the trailer menu</a>
+          <div class="trailer-links">
+            <a class="intro-menu" href="../menu/">Browse the trailer menu</a>
+            <a class="intro-menu" href="../events/">Invite us to your event</a>
+          </div>
         </div>
         <figure class="intro-photo">
           <img src="../assets/story-coffee.webp" width="1200" height="800" alt="A ceramic cup of black coffee beside pieces of chocolate." fetchpriority="high">
