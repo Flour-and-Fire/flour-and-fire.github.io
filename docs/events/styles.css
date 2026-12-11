@@ -141,8 +141,14 @@
   font-size: .9rem;
   line-height: 1.5;
 }
-#inquiry-status { margin: .9rem 0 0; color: var(--evergreen); line-height: 1.5; }
-#inquiry-status:empty { margin: 0; }
+#inquiry-status { color: var(--evergreen); line-height: 1.5; }
+#inquiry-status p { margin: .9rem 0 0; }
+#inquiry-status a { color: inherit; text-underline-offset: .2em; }
+#inquiry-feedback:empty,
+[data-fs-error]:not([data-fs-active]),
+[data-fs-success]:not([data-fs-active]) { display: none; }
+[data-fs-error] { display: block; margin-top: .3rem; color: var(--rose); font-weight: 600; }
+[data-fs-field][aria-invalid="true"] { border-color: var(--rose); }
 #inquiry-copy { margin-top: .8rem; }
 #inquiry-copy summary { color: var(--evergreen); cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
 #inquiry-copy textarea { display: block; width: 100%; margin-top: .6rem; padding: .6rem; font: 1rem/1.45 var(--sans); }

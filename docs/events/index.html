@@ -8,10 +8,13 @@
   <title>Event inquiries | Flour &amp; Fire Mobile Café</title>
   <link rel="icon" type="image/svg+xml" href="../assets/flour-and-fire-mark.svg">
   <link rel="stylesheet" href="../styles.css?v=event-nav">
-  <link rel="stylesheet" href="./styles.css?v=events-1">
+  <link rel="stylesheet" href="./styles.css?v=formspree-1">
   <script src="../reading-progress.js" defer></script>
   <script src="../navigation.js" defer></script>
-  <script src="./inquiry.js?v=events-1" defer></script>
+  <script src="https://unpkg.com/@formspree/ajax@1.1.5/dist/global.js"
+          integrity="sha384-9fQrvHz7unHjhv7e+pJqhvNxPV4tYHHsSn3PxBIEyPTGY8Q/PAKM1sfhL+zTYmhc"
+          crossorigin="anonymous" defer></script>
+  <script src="./inquiry.js?v=formspree-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to event inquiries</a>
@@ -35,37 +38,42 @@
       <!--email_off--><a class="contact-address" href="mailto:flowerandfirecafe@outlook.com">flowerandfirecafe@outlook.com</a><!--/email_off-->
     </header>
 
-    <form id="event-inquiry" action="mailto:flowerandfirecafe@outlook.com" method="post" enctype="text/plain" data-formspree="" aria-label="Event inquiry">
+    <form id="event-inquiry" action="https://formspree.io/f/xqpbpggg" method="post" aria-label="Event inquiry">
       <fieldset class="inquiry-types">
         <legend>What are you planning?</legend>
         <div class="type-options">
           <label class="type-option">
-            <input type="radio" name="event_type" value="Prepaid catering" required>
+            <input type="radio" name="event_type" value="Prepaid catering" data-fs-field aria-describedby="type-error" required>
             <span><strong>Prepaid catering</strong><small>You cover the tab so your guests can walk up and order.</small></span>
           </label>
           <label class="type-option">
-            <input type="radio" name="event_type" value="Market invitation" required>
+            <input type="radio" name="event_type" value="Market invitation" data-fs-field aria-describedby="type-error" required>
             <span><strong>Market or festival</strong><small>Invite the trailer to sell coffee and pastries at your event.</small></span>
           </label>
         </div>
+        <span id="type-error" data-fs-error="event_type"></span>
       </fieldset>
 
       <fieldset>
         <legend>Event details</legend>
         <div class="field-grid">
           <label class="field-wide">City or venue
-            <input name="location" type="text" required>
+            <input name="location" type="text" data-fs-field aria-describedby="location-error" required>
+            <span id="location-error" data-fs-error="location"></span>
           </label>
           <label>Event date <span class="optional">(if known)</span>
-            <input name="date" type="date" aria-describedby="date-hint">
+            <input name="date" type="date" data-fs-field aria-describedby="date-hint date-error">
             <small id="date-hint">Leave blank if you’re still choosing a date.</small>
+            <span id="date-error" data-fs-error="date"></span>
           </label>
           <label>Estimated guests <span class="optional">(if known)</span>
-            <input name="guests" type="number" inputmode="numeric" min="1" step="1">
+            <input name="guests" type="number" inputmode="numeric" min="1" step="1" data-fs-field aria-describedby="guests-error">
+            <span id="guests-error" data-fs-error="guests"></span>
           </label>
           <label class="field-wide">Anything else? <span class="optional">(optional)</span>
-            <textarea name="message" rows="3" aria-describedby="message-hint"></textarea>
+            <textarea name="message" rows="3" data-fs-field aria-describedby="message-hint message-error"></textarea>
             <small id="message-hint">For example, serving hours, drinks you have in mind, or how your market works.</small>
+            <span id="message-error" data-fs-error="message"></span>
           </label>
         </div>
       </fieldset>
@@ -74,21 +82,28 @@
         <legend>Your contact details</legend>
         <div class="field-grid">
           <label>Your name
-            <input name="name" type="text" autocomplete="name" required>
+            <input name="name" type="text" autocomplete="name" data-fs-field aria-describedby="name-error" required>
+            <span id="name-error" data-fs-error="name"></span>
           </label>
           <label>Email address
-            <input name="email" type="email" autocomplete="email" required>
+            <input name="email" type="email" autocomplete="email" data-fs-field aria-describedby="email-error" required>
+            <span id="email-error" data-fs-error="email"></span>
           </label>
           <label class="field-wide">Organization <span class="optional">(optional)</span>
-            <input name="organization" type="text" autocomplete="organization">
+            <input name="organization" type="text" autocomplete="organization" data-fs-field aria-describedby="organization-error">
+            <span id="organization-error" data-fs-error="organization"></span>
           </label>
         </div>
       </fieldset>
       <div class="inquiry-delivery">
-        <button type="submit" id="inquiry-submit" aria-describedby="inquiry-delivery">Open email draft</button>
-        <p id="inquiry-delivery">Your email app will open with your details filled in. Send the draft to ask about availability.</p>
+        <button type="submit" id="inquiry-submit" data-fs-submit-btn aria-describedby="inquiry-delivery">Send inquiry</button>
+        <p id="inquiry-delivery">We’ll reply by email to discuss availability and your event.</p>
       </div>
-      <p id="inquiry-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+      <div id="inquiry-status" role="status" aria-atomic="true" tabindex="-1">
+        <p data-fs-success>Thanks for reaching out. We received your inquiry and will reply by email.</p>
+        <p data-fs-error></p>
+        <p id="inquiry-feedback"></p>
+      </div>
       <details id="inquiry-copy" hidden>
         <summary>Copy the details for webmail</summary>
         <textarea rows="7" readonly aria-label="Inquiry text to copy"></textarea>
