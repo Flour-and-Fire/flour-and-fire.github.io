@@ -1,5 +1,8 @@
+body { display: flex; flex-direction: column; }
+.masthead { flex: none; }
+
 .story-page {
-  min-height: 75vh;
+  flex: 1 0 auto;
   color: var(--evergreen);
   background: linear-gradient(135deg, #fbf4e8, #f7ead7);
 }
@@ -160,11 +163,26 @@
 .profile a:hover { text-decoration-thickness: 2px; }
 .profile a:focus-visible { outline: 3px solid var(--story-tone); outline-offset: 3px; }
 
+@media (min-width: 45.01rem) and (max-height: 60rem) {
+  .story-intro { padding-block: clamp(1.25rem, 4svh, 2.75rem) clamp(1rem, 3svh, 2rem); }
+  .story-choices { padding-bottom: clamp(1rem, 3svh, 2rem); }
+  .choice-photo { max-height: 30svh; }
+  .choice-copy { padding-block: clamp(.9rem, 3svh, 1.75rem); }
+}
 @media (max-width: 45rem) {
   .story-wrap { width: min(90%, 36rem); }
-  .story-intro { grid-template-columns: 1fr; gap: 1rem; }
-  .story-intro h1 { font-size: clamp(3.85rem, 13vw, 5.6rem); }
-  .choice-photo { aspect-ratio: 1.3; }
+  .story-intro {
+    grid-template-columns: 1fr;
+    gap: .7rem;
+    padding-block: clamp(1rem, 3.5svh, 2rem) clamp(1rem, 2.8svh, 1.6rem);
+  }
+  .story-intro h1 { font-size: clamp(3.25rem, 13vw, 5.6rem); }
+  .story-note p { line-height: 1.48; }
+  .story-note .story-signature { margin-top: .5rem; }
+  .story-choices { padding-bottom: clamp(1rem, 3svh, 1.75rem); }
+  .choice-photo { aspect-ratio: 1.3; max-height: 19svh; }
+  .choice-role { margin-block: .25rem .7rem; }
+  .choice-link { padding-top: .5rem; }
   .choice-copy { padding: clamp(.8rem, 3vw, 1.35rem); }
   .choice-name { font-size: clamp(1.55rem, 5.9vw, 2.65rem); }
   .profile-layout { grid-template-columns: 1fr; gap: 1.3rem; }
@@ -175,6 +193,19 @@
   .choice-name { font-size: 1.45rem; }
   .choice-link { font-size: .9rem; }
   .choice-copy { padding: .75rem .65rem; }
+}
+@media (max-width: 45rem) and (max-height: 36rem) {
+  .story-intro { gap: .5rem; padding-block: .75rem; }
+  .story-intro h1 { font-size: 2.75rem; }
+  .story-note .story-signature { margin-top: .25rem; }
+  .story-choices { padding-bottom: .75rem; }
+  .choice-photo { max-height: 14svh; }
+  .choice-copy { padding-block: .625rem; }
+  .choice-role { margin-block: .2rem .45rem; }
+}
+@media (max-width: 22rem) and (max-height: 32rem) {
+  .masthead { padding-block: .45rem .25rem; row-gap: 0; }
+  .choice-photo { max-height: 12svh; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .story-choice { transition: transform .2s ease, box-shadow .2s ease; }
