@@ -9,8 +9,8 @@
   <link rel="icon" type="image/svg+xml" href="../assets/flour-and-fire-mark.svg">
   <link rel="stylesheet" href="../styles.css?v=reading-progress">
   <script src="../reading-progress.js" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=atelier">
-  <script src="./calendar.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=day-picker">
+  <script src="./calendar.js?v=day-picker" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to appearances</a>
@@ -27,36 +27,68 @@
     </nav>
   </header>
   <main class="appearances-page" id="main" tabindex="-1">
-    <div class="appearances-intro">
-      <h1>Trailer <em>appearances</em></h1>
-      <p>Find our café trailer in and around Springfield, Illinois. All times are Central.</p>
-    </div>
-    <p id="schedule-fallback"><a href="./stops.html">See all confirmed trailer dates and locations</a></p>
-    <div class="calendar-layout" id="calendar" hidden>
-      <section aria-labelledby="month-heading">
-        <div class="month-heading">
-          <h2 id="month-heading" aria-live="polite" aria-atomic="true"></h2>
-          <div class="month-controls" role="group" aria-label="Choose a month">
-            <button type="button" id="previous" aria-label="Previous month">Previous</button>
-            <button type="button" id="current">This month</button>
-            <button type="button" id="next" aria-label="Next month">Next</button>
-          </div>
+    <header class="appearances-intro">
+      <div class="intro-inner">
+        <div class="intro-copy">
+          <p class="trailer-status" id="trailer-status">Serving the Springfield area</p>
+          <h1>Find the <em>trailer.</em></h1>
+          <p class="intro-description">See when we’re bringing coffee and pastries to a stop near you in Central Illinois.</p>
+          <a class="intro-menu" href="../menu/">Browse the trailer menu</a>
         </div>
-        <table class="month-grid" aria-labelledby="month-heading">
-          <thead><tr>
-            <th scope="col" abbr="Sunday">Sun</th><th scope="col" abbr="Monday">Mon</th>
-            <th scope="col" abbr="Tuesday">Tue</th><th scope="col" abbr="Wednesday">Wed</th>
-            <th scope="col" abbr="Thursday">Thu</th><th scope="col" abbr="Friday">Fri</th>
-            <th scope="col" abbr="Saturday">Sat</th>
-          </tr></thead>
-          <tbody id="days"></tbody>
-        </table>
-      </section>
-      <section class="agenda" aria-labelledby="agenda-heading">
+        <figure class="intro-photo">
+          <img src="../assets/story-coffee.webp" width="1200" height="800" alt="A ceramic cup of black coffee beside pieces of chocolate." fetchpriority="high">
+        </figure>
+      </div>
+    </header>
+
+    <p class="schedule-fallback" id="schedule-fallback"><a href="./stops.html">View confirmed trailer dates, locations, and serving hours</a></p>
+
+    <div class="calendar-shell" id="calendar" hidden>
+      <div class="calendar-layout">
+        <section class="calendar-panel" aria-labelledby="month-heading">
+          <div class="month-heading">
+            <h2 id="month-heading" aria-live="polite" aria-atomic="true"></h2>
+            <div class="month-controls" role="group" aria-label="Choose a month">
+              <button type="button" id="previous" aria-label="Previous month">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" id="current">Today</button>
+              <button type="button" id="next" aria-label="Next month">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+          <p class="calendar-instruction" id="calendar-instruction">Choose a date to see that day’s trailer stops.</p>
+          <table class="month-grid" aria-labelledby="month-heading" aria-describedby="calendar-instruction">
+            <thead><tr>
+              <th scope="col" abbr="Sunday">Sun</th><th scope="col" abbr="Monday">Mon</th>
+              <th scope="col" abbr="Tuesday">Tue</th><th scope="col" abbr="Wednesday">Wed</th>
+              <th scope="col" abbr="Thursday">Thu</th><th scope="col" abbr="Friday">Fri</th>
+              <th scope="col" abbr="Saturday">Sat</th>
+            </tr></thead>
+            <tbody id="days"></tbody>
+          </table>
+          <div class="calendar-key">
+            <span class="key-item"><i class="stop-dot" aria-hidden="true"></i>Trailer stop</span>
+            <span class="key-item"><i class="key-today" aria-hidden="true"></i>Today</span>
+          </div>
+          <a class="day-jump" href="#day-heading">View selected day</a>
+        </section>
+
+        <aside class="day-panel" id="day-panel" aria-labelledby="day-heading">
+          <p class="panel-label">Selected day</p>
+          <h2 id="day-heading" tabindex="-1"></h2>
+          <p id="day-status" role="status" aria-atomic="true"></p>
+          <ol id="day-stops" class="stop-list"></ol>
+          <p class="time-note">All times are local to Springfield, Illinois (Central Time).</p>
+          <button type="button" id="next-stop" hidden></button>
+          <button type="button" id="back-to-calendar">Back to calendar</button>
+        </aside>
+      </div>
+
+      <section class="month-agenda" id="month-agenda" aria-labelledby="agenda-heading" hidden>
         <h2 id="agenda-heading">Stops this month</h2>
-        <p id="empty-month"></p>
-        <ol class="stop-list" id="monthly-stops"></ol>
-        <button type="button" id="next-stop" hidden></button>
+        <ol id="monthly-stops"></ol>
       </section>
     </div>
   </main>
