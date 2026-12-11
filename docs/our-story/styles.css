@@ -57,7 +57,7 @@ body { display: flex; flex-direction: column; }
   aspect-ratio: 2 / 1;
   object-fit: cover;
 }
-.coffee-choice .choice-photo { object-position: 60% 48%; }
+.coffee-choice .choice-photo { object-position: 50% 11%; }
 .bakery-choice .choice-photo { object-position: 50% 16%; }
 
 .choice-copy {
