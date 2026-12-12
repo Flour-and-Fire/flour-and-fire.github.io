@@ -75,7 +75,6 @@
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
 }
-.album:has(.album-controls:not([hidden])) .album-track { scrollbar-width: none; }
 .album-track figure {
   position: relative;
   flex: 0 0 100%;
@@ -100,6 +99,28 @@
   background: linear-gradient(transparent, rgb(22 36 29 / 84%));
   font: 580 .9rem/1.3 var(--sans);
 }
+/* Keep native scroll snapping until the looping controls are ready. */
+.album-track.is-looping {
+  display: block;
+  isolation: isolate;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+.album-track.is-looping:active { cursor: grabbing; }
+.album-track.is-looping figure { position: absolute; inset: 0; }
+.album-track.is-looping figure[aria-hidden="false"] img { z-index: 1; }
+.album-track.is-looping::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  height: 5.75rem;
+  background: linear-gradient(transparent, rgb(14 30 22 / 88%));
+  pointer-events: none;
+}
+.album-track.is-looping figcaption { z-index: 3; background: none; }
 .album-controls {
   position: absolute;
   right: .6rem;
@@ -182,8 +203,28 @@
 .window-list a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .album-track { scroll-behavior: smooth; }
-  .filled-link, .album-buttons span { transition: color .16s ease, background-color .16s ease; }
+  @keyframes home-arrival {
+    from { opacity: 0; transform: translateY(.8rem); }
+  }
+  .cover-copy > *, .home-events-inner.is-arriving, .window-layout.is-arriving .window-intro,
+  .window-layout.is-arriving li {
+    animation: home-arrival .58s cubic-bezier(.2,.7,.25,1) backwards;
+  }
+  .cover-copy h1, .window-layout.is-arriving li:first-child { animation-delay: 60ms; }
+  .cover-intro, .window-layout.is-arriving li:nth-child(2) { animation-delay: 115ms; }
+  .cover-actions, .window-layout.is-arriving li:nth-child(3) { animation-delay: 170ms; }
+  .filled-link, .album-buttons span {
+    transition: color .2s ease, background-color .2s ease, transform .22s ease;
+  }
+  .cover-actions .plain-link span, .home-events .filled-link span, .window-intro .plain-link span,
+  .window-list a { transition: transform .24s ease; }
+  .album-buttons button:active span, .filled-link:active { transform: scale(.96); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .album-buttons button:hover:not(:active) span { transform: scale(1.09); }
+  .filled-link:hover:not(:active) { transform: translateY(-2px); }
+  .plain-link:hover span, .home-events .filled-link:hover span,
+  .window-list a:hover { transform: translateX(.25rem); }
 }
 @media (max-width: 47rem) {
   .cover-layout, .home-events-inner, .window-layout { grid-template-columns: minmax(0, 1fr); }
@@ -208,5 +249,5 @@
 }
 @media (forced-colors: active) {
   .filled-link, .album-buttons span { border: 1px solid ButtonText; }
-  .album-track figcaption { color: CanvasText; background: Canvas; }
+  .album-track figcaption, .album-track.is-looping figcaption { color: CanvasText; background: Canvas; }
 }

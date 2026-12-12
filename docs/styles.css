@@ -116,9 +116,6 @@ body {
 h1 { margin: 0; font-size: clamp(4rem, 8vw, 7rem); font-weight: 400; line-height: .98; letter-spacing: -.06em; }
 h1 em { color: var(--rose); font-weight: 400; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .site-nav a::after { transition: transform 180ms ease; }
-}
 .masthead [hidden] { display: none; }
 @media (max-width: 68rem) {
   .masthead .location { display: none; }
@@ -146,6 +143,39 @@ h1 em { color: var(--rose); font-weight: 400; }
   .site-nav a { width: fit-content; white-space: normal; }
 }
 @media (forced-colors: active) { .site-nav a[aria-current="page"] { text-decoration: underline; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  .site-nav a::after { transition: transform 180ms ease; }
+  .navigation-icon { transition: height 180ms ease, border-bottom-width 180ms ease; }
+  .navigation-toggle { transition: color 180ms ease; }
+  .navigation-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) { color: var(--rose); }
+
+  .navigation-toggle[aria-expanded="true"] + .site-nav,
+  .day-panel .stop-list li,
+  #inquiry-status [data-fs-success][data-fs-active] {
+    animation: reveal-details 230ms ease-out;
+  }
+  @keyframes reveal-details {
+    from { opacity: .3; transform: translateY(-.35rem); }
+  }
+  @supports (interpolate-size: allow-keywords) {
+    .navigation-toggle[aria-expanded="true"] + .site-nav {
+      interpolate-size: allow-keywords;
+      animation-name: reveal-details, expand-navigation;
+    }
+    @keyframes expand-navigation {
+      from { height: 0; padding-block: 0; overflow: clip; }
+      to { height: auto; overflow: clip; }
+    }
+  }
+
+  .day-button[aria-pressed="true"] { animation: select-day 180ms ease-out; }
+  @keyframes select-day { from { transform: scale(.95); } }
+  .type-option { transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+  #inquiry-submit { transition: background-color 180ms ease, opacity 180ms ease; }
+}
 
 .reading-progress {
   position: fixed;

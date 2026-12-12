@@ -7,11 +7,11 @@
   <meta name="description" content="Jesus Gomez and Bryce Cline co-own Flour &amp; Fire, a Springfield mobile café with coffee from Millionaire’s Roast and pastries from Homemade Passions by Bryce.">
   <title>Flour &amp; Fire Mobile Café | Springfield, Illinois</title>
   <link rel="icon" type="image/svg+xml" href="./assets/flour-and-fire-mark.svg">
-  <link rel="stylesheet" href="./styles.css?v=event-nav">
+  <link rel="stylesheet" href="./styles.css?v=cafe-motion">
   <script src="./reading-progress.js" defer></script>
   <script src="./navigation.js" defer></script>
-  <link rel="stylesheet" href="./home.css?v=market-window">
-  <script src="./home.js" defer></script>
+  <link rel="stylesheet" href="./home.css?v=loop-fade">
+  <script src="./home.js?v=loop-fade" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#welcome">Skip to content</a>
@@ -32,8 +32,8 @@
   <main id="welcome" tabindex="-1">
     <section class="cover" aria-labelledby="cover-title">
       <div class="cover-layout">
-        <div class="album" aria-label="Photos from the bakery and roastery" role="region">
-          <div class="album-track" id="maker-photos" tabindex="0" aria-label="Browse three photographs" role="group">
+        <div class="album" aria-label="Photos from the bakery and roastery" aria-roledescription="carousel" role="region">
+          <div class="album-track" id="maker-photos" tabindex="0" aria-label="Browse photos with the left and right arrow keys" role="group">
             <figure>
               <img src="./assets/bryce-sprinkle-cookies.webp" width="450" height="600" alt="A stack of sprinkle cookies beside a cookie topped with a swirl of frosting on a white plate." fetchpriority="high">
               <figcaption>Bryce’s sprinkle cookies</figcaption>
